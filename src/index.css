@@ -1,0 +1,31 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #FAF9F5;
+  color: #343B32;
+  font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+button {
+  background: #87927A;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #69765F;
+}
