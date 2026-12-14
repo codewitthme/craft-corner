@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -22,7 +22,22 @@ import Cart from "./pages/cart";
 import ClayArt from "./pages/clayart";
 
 function App() {
-  const [cart, setCart] = useState([]);
+
+  // Cart data load from localStorage
+  const [cart, setCart] = useState(() => {
+    try {
+      const savedCart = localStorage.getItem("craftCornerCart");
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch (error) {
+      console.error("Cart loading error:", error);
+      return [];
+    }
+  });
+
+  // Save cart whenever cart changes
+  useEffect(() => {
+    localStorage.setItem("craftCornerCart", JSON.stringify(cart));
+  }, [cart]);
 
   // Shipping Location
   const [shippingLocation, setShippingLocation] = useState("");
@@ -48,24 +63,24 @@ function App() {
 
   // Add Product to Cart
   const addToCart = (product) => {
-    setCart((previousCart) => {
-      const existing = previousCart.find(
-        (item) => item.id === product.id
+    setCart((prevCart) => {
+      const existingProduct = prevCart.find(
+        (item) =>
+          item.id === product.id &&
+          item.category === product.category
       );
 
-      if (existing) {
-        return previousCart.map((item) =>
-          item.id === product.id
-            ? {
-                ...item,
-                quantity: item.quantity + 1
-              }
+      if (existingProduct) {
+        return prevCart.map((item) =>
+          item.id === product.id &&
+          item.category === product.category
+            ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
 
       return [
-        ...previousCart,
+        ...prevCart,
         { ...product, quantity: 1 }
       ];
     });
@@ -74,11 +89,12 @@ function App() {
   };
 
   // Update Quantity
-  const updateQuantity = (id, change) => {
-    setCart((previousCart) =>
-      previousCart
+  const updateQuantity = (id, change, category) => {
+    setCart((prevCart) =>
+      prevCart
         .map((item) =>
-          item.id === id
+          item.id === id &&
+          (category === undefined || item.category === category)
             ? {
                 ...item,
                 quantity: item.quantity + change
@@ -90,9 +106,13 @@ function App() {
   };
 
   // Remove Product
-  const removeFromCart = (id) => {
-    setCart((previousCart) =>
-      previousCart.filter((item) => item.id !== id)
+  const removeFromCart = (id, category) => {
+    setCart((prevCart) =>
+      prevCart.filter(
+        (item) =>
+          !(item.id === id &&
+            (category === undefined || item.category === category))
+      )
     );
   };
 
@@ -141,15 +161,9 @@ function App() {
           element={<Keychains addToCart={addToCart} />}
         />
 
-        <Route
-          path="/about"
-          element={<About />}
-        />
+        <Route path="/about" element={<About />} />
 
-        <Route
-          path="/contact"
-          element={<Contact />}
-        />
+        <Route path="/contact" element={<Contact />} />
 
         <Route
           path="/cart"
