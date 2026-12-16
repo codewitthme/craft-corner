@@ -720,7 +720,7 @@ function Resin({ addToCart }) {
           Make your moments memorable with handmade art.
         </p>
 
-        <div className="resin-heart">♡</div>
+       
       </section>
 
       {/* PRODUCT POPUP */}

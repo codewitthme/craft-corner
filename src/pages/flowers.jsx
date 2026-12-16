@@ -834,7 +834,7 @@ function Flowers({ addToCart }) {
           Make your special moments bloom with handmade beauty.
         </p>
 
-        <div className="flower-heart">♡</div>
+       
       </section>
 
       {/* PRODUCT POPUP */}

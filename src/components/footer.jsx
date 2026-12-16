@@ -1,21 +1,6 @@
 
 import { Link } from "react-router-dom";
 
-const QUICK_LINKS = [
-  { name: "Home", path: "/" },
-  { name: "Products", path: "/products" },
-  { name: "About Us", path: "/about" },
-  { name: "Contact", path: "/contact" },
-  { name: "Cart", path: "/cart" },
-];
-
-const CATEGORIES = [
-  { name: "Handmade Flowers", path: "/flowers" },
-  { name: "Artisan Earrings", path: "/earrings" },
-  { name: "Resin Art", path: "/resin" },
-  { name: "Custom Keychains", path: "/keychains" },
-];
-
 function Footer() {
   return (
     <footer className="cc-footer">
@@ -29,40 +14,37 @@ function Footer() {
           width: 100%;
           background: linear-gradient(180deg, #354536 0%, #2a372b 100%);
           color: #f5f1e8;
-          padding: 50px clamp(16px, 5vw, 7%) 22px;
-          margin-top: 45px;
+          padding: 38px clamp(18px, 6vw, 7%) 20px;
+          margin-top: 40px;
           font-family: inherit;
           overflow: hidden;
         }
 
         .cc-footer-grid {
           display: grid;
-          grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-          gap: clamp(20px, 3vw, 42px);
-          max-width: 1200px;
+          grid-template-columns: 1fr 1fr;
+          gap: 35px;
+          max-width: 1000px;
           width: 100%;
           margin: 0 auto;
         }
 
-        .cc-footer-grid > div {
-          min-width: 0;
-        }
-
         .cc-brand-title {
-          font-size: clamp(19px, 2vw, 26px);
+          font-size: clamp(20px, 2vw, 26px);
           font-weight: 700;
           letter-spacing: 1px;
-          margin: 0 0 13px;
+          margin: 0 0 12px;
           color: #f5f1e8;
           overflow-wrap: anywhere;
         }
 
-        .cc-brand-desc {
+        .cc-brand-desc,
+        .cc-contact-text {
           color: #d5ddcf;
           line-height: 1.65;
           font-size: 13px;
           margin: 0 0 15px;
-          max-width: 300px;
+          max-width: 340px;
         }
 
         .cc-badge {
@@ -75,7 +57,6 @@ function Footer() {
           padding: 6px 10px;
           border-radius: 999px;
           font-size: 11px;
-          line-height: 1.4;
         }
 
         .cc-col-heading {
@@ -83,38 +64,8 @@ function Footer() {
           text-transform: uppercase;
           letter-spacing: 1.5px;
           color: #c6d3b8;
-          margin: 0 0 16px;
+          margin: 0 0 15px;
           font-weight: 600;
-        }
-
-        .cc-link-list {
-          list-style: none;
-          padding: 0;
-          margin: 0;
-        }
-
-        .cc-link-list li {
-          margin-bottom: 10px;
-        }
-
-        .cc-link {
-          color: #e4eae0;
-          text-decoration: none;
-          font-size: 13px;
-          display: inline-block;
-          transition: color 0.2s ease;
-          overflow-wrap: anywhere;
-        }
-
-        .cc-link:hover {
-          color: #ffffff;
-        }
-
-        .cc-contact-text {
-          color: #d5ddcf;
-          font-size: 13px;
-          line-height: 1.65;
-          margin: 0 0 14px;
         }
 
         .cc-contact-item {
@@ -123,7 +74,7 @@ function Footer() {
           gap: 8px;
           color: #e4eae0;
           font-size: 12px;
-          margin-bottom: 10px;
+          margin-bottom: 11px;
           text-decoration: none;
           overflow-wrap: anywhere;
         }
@@ -131,22 +82,25 @@ function Footer() {
         .cc-cta-btn {
           display: inline-block;
           margin-top: 6px;
-          padding: 9px 12px;
+          padding: 10px 15px;
           background-color: #c6d3b8;
           color: #263327;
           font-weight: 600;
           font-size: 11px;
           border-radius: 6px;
           text-decoration: none;
-          line-height: 1.4;
           text-align: center;
         }
 
+        .cc-cta-btn:hover {
+          background: #e0e8d6;
+        }
+
         .cc-bottom {
-          max-width: 1200px;
+          max-width: 1000px;
           width: 100%;
-          margin: 35px auto 0;
-          padding-top: 17px;
+          margin: 30px auto 0;
+          padding-top: 16px;
           border-top: 1px solid rgba(198, 211, 184, 0.2);
           display: flex;
           justify-content: space-between;
@@ -157,39 +111,25 @@ function Footer() {
           color: #b8c4b0;
         }
 
-        /* TABLET */
-
-        @media (max-width: 900px) {
-          .cc-footer {
-            padding: 38px 25px 20px;
-          }
-
-          .cc-footer-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 30px 25px;
-          }
-        }
-
-        /* MOBILE */
-
         @media (max-width: 560px) {
           .cc-footer {
-            padding: 32px 17px 18px;
-            margin-top: 30px;
+            padding: 28px 18px 17px;
+            margin-top: 28px;
           }
 
           .cc-footer-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px 16px;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 16px;
           }
 
           .cc-brand-title {
-            font-size: 19px;
+            font-size: 17px;
           }
 
-          .cc-brand-desc {
+          .cc-brand-desc,
+          .cc-contact-text {
             font-size: 11px;
-            line-height: 1.55;
+            line-height: 1.5;
           }
 
           .cc-badge {
@@ -200,20 +140,7 @@ function Footer() {
           .cc-col-heading {
             font-size: 10px;
             letter-spacing: 1px;
-            margin-bottom: 12px;
-          }
-
-          .cc-link-list li {
-            margin-bottom: 8px;
-          }
-
-          .cc-link {
-            font-size: 11px;
-          }
-
-          .cc-contact-text {
-            font-size: 11px;
-            line-height: 1.5;
+            margin-bottom: 11px;
           }
 
           .cc-contact-item {
@@ -222,21 +149,19 @@ function Footer() {
           }
 
           .cc-cta-btn {
-            font-size: 10px;
+            font-size: 9px;
             padding: 8px 9px;
           }
 
           .cc-bottom {
-            margin-top: 25px;
-            padding-top: 14px;
+            margin-top: 22px;
+            padding-top: 13px;
             flex-direction: column;
             text-align: center;
             gap: 7px;
             font-size: 10px;
           }
         }
-
-        /* VERY SMALL MOBILE */
 
         @media (max-width: 350px) {
           .cc-footer {
@@ -245,15 +170,15 @@ function Footer() {
           }
 
           .cc-footer-grid {
-            gap: 20px 10px;
+            gap: 18px 10px;
           }
 
           .cc-brand-title {
-            font-size: 17px;
+            font-size: 15px;
           }
 
-          .cc-link {
-            font-size: 10px;
+          .cc-cta-btn {
+            font-size: 8px;
           }
         }
       `}</style>
@@ -275,36 +200,6 @@ function Footer() {
           <span className="cc-badge">
             ✦ Handcrafted in India with ♡
           </span>
-        </div>
-
-        {/* Quick Links */}
-        <div>
-          <h3 className="cc-col-heading">Explore</h3>
-
-          <ul className="cc-link-list">
-            {QUICK_LINKS.map(({ name, path }) => (
-              <li key={name}>
-                <Link to={path} className="cc-link">
-                  {name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Categories */}
-        <div>
-          <h3 className="cc-col-heading">Collections</h3>
-
-          <ul className="cc-link-list">
-            {CATEGORIES.map(({ name, path }) => (
-              <li key={name}>
-                <Link to={path} className="cc-link">
-                  {name}
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
 
         {/* Contact */}
@@ -336,7 +231,6 @@ function Footer() {
 
       </div>
 
-      {/* Bottom */}
       <div className="cc-bottom">
         <span>© 2026 craft.corner.08. All rights reserved.</span>
         <span>Crafted slowly &amp; thoughtfully ♡</span>

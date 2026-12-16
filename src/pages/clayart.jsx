@@ -733,7 +733,7 @@ function ClayArt({ addToCart }) {
           Add a little handmade beauty to your special moments.
         </p>
 
-        <div className="clay-heart">♡</div>
+        
       </section>
 
       {/* PRODUCT POPUP */}

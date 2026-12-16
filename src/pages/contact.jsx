@@ -350,31 +350,11 @@ Please share the details. Thank you!
 
           <div className="contact-info">
             <div>
-              <h2>A Little Idea Can Become Something Beautiful.</h2>
+              <h2 className="contact-info-heading">Contact Information</h2>
 
-              <p>
-                Every handmade creation starts with an idea.
-                Share yours with us and let's make something
-                special together.
-              </p>
-
-              <div className="contact-feature">
-                <h3>♡ Made With Love</h3>
-                <p>Every product is created with care and creativity.</p>
-              </div>
-
-              <div className="contact-feature">
-                <h3>✦ Custom Designs</h3>
-                <p>Your ideas, your colours, your own special design.</p>
-              </div>
-
-              <div className="contact-feature">
-                <h3>☏ Easy Ordering</h3>
-                <p>Send your request directly through WhatsApp.</p>
-              </div>
             </div>
 
-            <div className="contact-decoration">✿ ♡ ✿</div>
+           
           </div>
 
           <div className="contact-form-card">

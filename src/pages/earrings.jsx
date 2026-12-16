@@ -817,7 +817,7 @@ function Earrings({ addToCart }) {
           Add a little sparkle to your everyday moments.
         </p>
 
-        <div className="earring-heart">♡</div>
+        
       </section>
 
       {selectedProduct && (

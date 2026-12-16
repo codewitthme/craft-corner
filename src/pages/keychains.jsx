@@ -759,7 +759,7 @@ function Keychain({ addToCart }) {
           Carry a little happiness wherever you go.
         </p>
 
-        <div className="keychain-heart">♡</div>
+        
       </section>
 
       {/* PRODUCT POPUP */}
