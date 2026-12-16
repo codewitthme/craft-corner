@@ -44,7 +44,8 @@ Please share the details. Thank you!
 
     window.open(
       `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
-      "_blank"
+      "_blank",
+      "noopener,noreferrer"
     );
   };
 
@@ -57,7 +58,7 @@ Please share the details. Thank you!
 
         .contact-page {
           min-height: 100vh;
-          padding: 65px 7%;
+          padding: 60px 7%;
           background: #f7f5ef;
           color: #354536;
           font-family: Arial, sans-serif;
@@ -65,13 +66,13 @@ Please share the details. Thank you!
 
         .contact-hero {
           text-align: center;
-          margin-bottom: 45px;
+          margin-bottom: 42px;
         }
 
         .contact-tag {
           display: inline-block;
           color: #8b9b81;
-          font-size: 12px;
+          font-size: 11px;
           letter-spacing: 3px;
           text-transform: uppercase;
           font-weight: 600;
@@ -80,7 +81,7 @@ Please share the details. Thank you!
 
         .contact-hero h1 {
           font-family: Georgia, serif;
-          font-size: 43px;
+          font-size: clamp(30px, 4vw, 43px);
           font-weight: 500;
           color: #354536;
           margin: 0;
@@ -88,9 +89,9 @@ Please share the details. Thank you!
 
         .contact-hero p {
           color: #85877c;
-          font-size: 15px;
+          font-size: 14px;
           line-height: 1.8;
-          margin: 15px auto 0;
+          margin: 14px auto 0;
           max-width: 520px;
         }
 
@@ -98,7 +99,7 @@ Please share the details. Thank you!
           width: 55px;
           height: 2px;
           background: #9aaa8d;
-          margin: 22px auto 0;
+          margin: 20px auto 0;
         }
 
         .contact-layout {
@@ -106,71 +107,38 @@ Please share the details. Thank you!
           margin: auto;
           display: grid;
           grid-template-columns: 0.8fr 1.5fr;
-          gap: 30px;
-          align-items: stretch;
+          gap: 28px;
+          align-items: start;
         }
 
         .contact-info {
           background: #526b55;
-          border-radius: 18px;
-          padding: 38px 30px;
+          border-radius: 16px;
+          padding: 28px 25px;
           color: white;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
+          min-height: auto;
+          box-shadow: 0 8px 25px rgba(53,69,54,0.08);
         }
 
         .contact-info h2 {
           font-family: Georgia, serif;
-          font-size: 29px;
+          font-size: 27px;
           font-weight: 400;
           line-height: 1.4;
-          margin: 0 0 18px;
-        }
-
-        .contact-info > div > p {
-          color: #e0e8dc;
-          font-size: 14px;
-          line-height: 1.9;
-        }
-
-        .contact-feature {
-          border-top: 1px solid rgba(255,255,255,0.2);
-          padding-top: 20px;
-          margin-top: 25px;
-        }
-
-        .contact-feature h3 {
-          font-family: Georgia, serif;
-          font-size: 17px;
-          font-weight: 400;
-          margin: 0 0 7px;
-        }
-
-        .contact-feature p {
-          color: #e0e8dc;
-          font-size: 13px;
-          line-height: 1.7;
           margin: 0;
-        }
-
-        .contact-decoration {
-          font-size: 38px;
-          text-align: right;
-          margin-top: 35px;
-          opacity: 0.8;
+          color: #fff;
         }
 
         .contact-form-card {
           background: #fffefa;
-          padding: 38px;
-          border-radius: 18px;
-          box-shadow: 0 8px 35px rgba(53,69,54,0.07);
+          padding: 35px;
+          border-radius: 16px;
+          box-shadow: 0 8px 35px rgba(53,69,54,0.06);
           border: 1px solid #eeece3;
         }
 
         .form-heading {
-          margin-bottom: 28px;
+          margin-bottom: 25px;
           padding-bottom: 17px;
           border-bottom: 1px solid #e9e9df;
         }
@@ -187,16 +155,18 @@ Please share the details. Thank you!
           font-size: 13px;
           color: #8a8b80;
           margin: 0;
+          line-height: 1.6;
         }
 
         .contact-form-grid {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          gap: 20px;
+          gap: 18px 20px;
         }
 
         .contact-field {
-          margin-bottom: 21px;
+          margin-bottom: 5px;
+          min-width: 0;
         }
 
         .contact-field.full {
@@ -205,7 +175,7 @@ Please share the details. Thank you!
 
         .contact-field label {
           display: block;
-          font-size: 13px;
+          font-size: 12px;
           font-weight: 600;
           color: #475b47;
           margin-bottom: 9px;
@@ -215,6 +185,7 @@ Please share the details. Thank you!
         .contact-field select,
         .contact-field textarea {
           width: 100%;
+          min-width: 0;
           padding: 13px 14px;
           border: 1px solid #dfe3d8;
           border-radius: 8px;
@@ -234,7 +205,7 @@ Please share the details. Thank you!
         }
 
         .contact-field textarea {
-          min-height: 120px;
+          min-height: 115px;
           resize: vertical;
         }
 
@@ -244,22 +215,23 @@ Please share the details. Thank you!
         }
 
         .file-note {
-          font-size: 12px;
+          font-size: 11px;
           color: #71856d;
           margin-top: 8px;
+          overflow-wrap: anywhere;
         }
 
         .whatsapp-button {
           width: 100%;
-          padding: 16px;
-          margin-top: 5px;
+          padding: 15px;
+          margin-top: 22px;
           border: none;
-          border-radius: 9px;
+          border-radius: 8px;
           background: #526b55;
           color: white;
-          font-size: 14px;
+          font-size: 13px;
           font-weight: 600;
-          letter-spacing: 0.4px;
+          letter-spacing: 0.3px;
           cursor: pointer;
           transition: 0.3s ease;
         }
@@ -267,19 +239,22 @@ Please share the details. Thank you!
         .whatsapp-button:hover {
           background: #354d38;
           transform: translateY(-2px);
-          box-shadow: 0 7px 18px rgba(53,77,56,0.18);
+          box-shadow: 0 7px 18px rgba(53,77,56,0.15);
         }
 
         .contact-bottom {
           text-align: center;
-          margin-top: 38px;
+          margin-top: 32px;
           color: #85877c;
-          font-size: 14px;
+          font-size: 13px;
+        }
+
+        .contact-bottom p {
+          margin-bottom: 8px;
         }
 
         .contact-bottom a {
           display: inline-block;
-          margin-top: 10px;
           color: #526b55;
           text-decoration: none;
           font-weight: 600;
@@ -295,38 +270,76 @@ Please share the details. Thank you!
           }
 
           .contact-info {
-            min-height: 300px;
+            padding: 23px 25px;
           }
         }
 
         @media (max-width: 550px) {
           .contact-page {
-            padding: 45px 5%;
+            padding: 38px 5%;
+          }
+
+          .contact-hero {
+            margin-bottom: 30px;
           }
 
           .contact-hero h1 {
-            font-size: 32px;
+            font-size: 30px;
+          }
+
+          .contact-hero p {
+            font-size: 12px;
+          }
+
+          .contact-layout {
+            gap: 18px;
+          }
+
+          .contact-info {
+            padding: 20px;
+            border-radius: 12px;
+          }
+
+          .contact-info h2 {
+            font-size: 23px;
           }
 
           .contact-form-card {
-            padding: 23px 18px;
+            padding: 23px 17px;
+            border-radius: 12px;
           }
 
           .contact-form-grid {
             grid-template-columns: 1fr;
-            gap: 0;
+            gap: 15px;
           }
 
           .contact-field.full {
             grid-column: auto;
           }
 
-          .contact-info {
-            padding: 28px 23px;
+          .form-heading h2 {
+            font-size: 22px;
           }
 
-          .form-heading h2 {
-            font-size: 23px;
+          .form-heading p {
+            font-size: 11px;
+          }
+
+          .contact-field input,
+          .contact-field select,
+          .contact-field textarea {
+            font-size: 12px;
+            padding: 12px;
+          }
+
+          .whatsapp-button {
+            padding: 14px 10px;
+            font-size: 12px;
+          }
+
+          .contact-bottom {
+            font-size: 11px;
           }
         }
       `}</style>
@@ -334,7 +347,9 @@ Please share the details. Thank you!
       <div className="contact-page">
 
         <div className="contact-hero">
-          <span className="contact-tag">We'd Love To Hear From You</span>
+          <span className="contact-tag">
+            We'd Love To Hear From You
+          </span>
 
           <h1>Let's Create Something Special</h1>
 
@@ -349,19 +364,16 @@ Please share the details. Thank you!
         <div className="contact-layout">
 
           <div className="contact-info">
-            <div>
-              <h2 className="contact-info-heading">Contact Information</h2>
-
-            </div>
-
-           
+            <h2>Contact Information</h2>
           </div>
 
           <div className="contact-form-card">
 
             <div className="form-heading">
               <h2>Custom Order Request</h2>
-              <p>Fill in the details below to share your idea with us.</p>
+              <p>
+                Fill in the details below to share your idea with us.
+              </p>
             </div>
 
             <form onSubmit={handleSubmit}>
@@ -466,7 +478,6 @@ Please share the details. Thank you!
               </button>
             </form>
           </div>
-
         </div>
 
         <div className="contact-bottom">
