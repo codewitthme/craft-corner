@@ -1,10 +1,8 @@
 
-import React, { useState } from "react";
+import React from "react";
 import { NavLink, Link } from "react-router-dom";
 
 function Navbar({ cartCount = 0 }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "Products", path: "/products" },
@@ -17,8 +15,6 @@ function Navbar({ cartCount = 0 }) {
     { name: "Contact", path: "/contact" },
   ];
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <>
       <style>{`
@@ -30,11 +26,9 @@ function Navbar({ cartCount = 0 }) {
           font-family: Arial, sans-serif;
         }
 
-        /* Announcement Bar */
-
         .cc-topbar {
           background: #68775e;
-          color: #fff;
+          color: white;
           text-align: center;
           padding: 9px 12px;
           font-size: 10px;
@@ -47,28 +41,20 @@ function Navbar({ cartCount = 0 }) {
           margin: 0 7px;
         }
 
-        /* Main Navbar */
+        /* BRAND SECTION */
 
         .cc-navbar {
           background: #faf9f6;
-          min-height: 105px;
-          padding: 15px 5%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 25px;
+          padding: 14px 15px;
           border-bottom: 1px solid #e9e7df;
           box-shadow: 0 3px 15px rgba(50,60,40,0.04);
         }
-
-        /* Logo */
 
         .cc-brand {
           text-decoration: none;
           display: flex;
           flex-direction: column;
           align-items: center;
-          min-width: 175px;
         }
 
         .cc-brand-name {
@@ -76,7 +62,6 @@ function Navbar({ cartCount = 0 }) {
           color: #59664f;
           font-size: 31px;
           letter-spacing: 1px;
-          font-weight: normal;
           line-height: 1.2;
         }
 
@@ -93,14 +78,32 @@ function Navbar({ cartCount = 0 }) {
           margin-top: 6px;
         }
 
-        /* Navigation */
+        /* SEPARATE NAVIGATION SECTION */
+
+        .cc-nav-section {
+          background: #f0f0e9;
+          border-bottom: 1px solid #e1e2d9;
+          display: flex;
+          align-items: center;
+          width: 100%;
+          min-width: 0;
+          padding: 0 12px;
+        }
 
         .cc-nav-links {
           display: flex;
           align-items: center;
-          justify-content: center;
-          gap: 19px;
+          justify-content: flex-start;
+          gap: 25px;
           flex: 1;
+          min-width: 0;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .cc-nav-links::-webkit-scrollbar {
+          display: none;
         }
 
         .cc-nav-links a {
@@ -109,16 +112,17 @@ function Navbar({ cartCount = 0 }) {
           font-size: 11px;
           letter-spacing: 0.7px;
           text-transform: uppercase;
-          padding: 10px 0;
+          padding: 15px 0;
           position: relative;
           white-space: nowrap;
+          flex-shrink: 0;
           transition: 0.3s ease;
         }
 
         .cc-nav-links a::after {
           content: "";
           position: absolute;
-          bottom: 2px;
+          bottom: 7px;
           left: 50%;
           width: 0;
           height: 1px;
@@ -137,27 +141,28 @@ function Navbar({ cartCount = 0 }) {
           width: 100%;
         }
 
-        /* Cart */
+        /* CART */
 
         .cc-cart-link {
           text-decoration: none;
           color: #59664f;
           border: 1px solid #d8ddcf;
-          padding: 11px 16px;
+          padding: 9px 13px;
           border-radius: 30px;
-          font-size: 11px;
+          font-size: 10px;
           letter-spacing: 1px;
           display: flex;
           align-items: center;
-          gap: 9px;
+          gap: 7px;
           white-space: nowrap;
+          flex-shrink: 0;
+          margin-left: 12px;
           transition: 0.3s;
         }
 
         .cc-cart-link:hover {
           background: #68775e;
           color: white;
-          border-color: #68775e;
         }
 
         .cc-cart-count {
@@ -172,108 +177,33 @@ function Navbar({ cartCount = 0 }) {
           font-size: 10px;
         }
 
-        /* Mobile Button */
+        /* TABLET */
 
-        .cc-menu-btn {
-          display: none;
-          border: none;
-          background: transparent;
-          color: #59664f;
-          font-size: 27px;
-          cursor: pointer;
-        }
-
-        /* Responsive */
-
-        @media (max-width: 1150px) {
-          .cc-navbar {
-            padding: 15px 3%;
-            gap: 15px;
-          }
-
+        @media (max-width: 900px) {
           .cc-nav-links {
-            gap: 12px;
+            gap: 20px;
           }
 
           .cc-nav-links a {
             font-size: 10px;
           }
-
-          .cc-brand {
-            min-width: 145px;
-          }
-
-          .cc-brand-name {
-            font-size: 26px;
-          }
         }
 
-        @media (max-width: 900px) {
-          .cc-navbar {
-            min-height: 85px;
-            padding: 13px 22px;
-          }
+        /* MOBILE */
 
-          .cc-menu-btn {
-            display: block;
-          }
-
-          .cc-nav-links {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            width: 100%;
-            background: #faf9f6;
-            flex-direction: column;
-            gap: 0;
-            padding: 12px 20px 22px;
-            border-top: 1px solid #e9e7df;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-          }
-
-          .cc-nav-links.open {
-            display: flex;
-          }
-
-          .cc-nav-links a {
-            width: 100%;
-            text-align: center;
-            padding: 13px;
-            font-size: 12px;
-            border-bottom: 1px solid #eeede7;
-          }
-
-          .cc-nav-links a::after {
-            display: none;
-          }
-
-          .cc-nav-links a.active {
-            background: #eef1e9;
-          }
-
-          .cc-cart-link {
-            padding: 9px 12px;
-          }
-        }
-
-        @media (max-width: 480px) {
+        @media (max-width: 600px) {
           .cc-topbar {
             font-size: 8px;
             letter-spacing: 1px;
+            padding: 8px 5px;
           }
 
           .cc-navbar {
-            padding: 12px 14px;
-            gap: 8px;
-          }
-
-          .cc-brand {
-            min-width: auto;
+            padding: 11px 10px;
           }
 
           .cc-brand-name {
-            font-size: 23px;
+            font-size: 25px;
           }
 
           .cc-brand-tagline {
@@ -281,21 +211,47 @@ function Navbar({ cartCount = 0 }) {
             letter-spacing: 2px;
           }
 
-          .cc-cart-link {
-            font-size: 9px;
-            padding: 8px 10px;
-            gap: 5px;
+          .cc-nav-section {
+            padding: 0 9px;
           }
 
-          .cc-menu-btn {
-            font-size: 24px;
+          .cc-nav-links {
+            gap: 20px;
+          }
+
+          .cc-nav-links a {
+            font-size: 10px;
+            padding: 13px 0;
+          }
+
+          .cc-cart-link {
+            font-size: 9px;
+            padding: 7px 9px;
+            gap: 5px;
+            margin-left: 8px;
+          }
+
+          .cc-cart-count {
+            width: 17px;
+            height: 17px;
+            font-size: 9px;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .cc-nav-links {
+            gap: 16px;
+          }
+
+          .cc-nav-links a {
+            font-size: 9px;
           }
         }
       `}</style>
 
       <header className="cc-navbar-wrapper">
 
-        {/* Top Announcement */}
+        {/* Announcement */}
         <div className="cc-topbar">
           <span>♡</span>
           Handmade with love
@@ -303,15 +259,9 @@ function Navbar({ cartCount = 0 }) {
           Special creations just for you
         </div>
 
-        {/* Main Navigation */}
-        <nav className="cc-navbar">
-
-          {/* Brand Logo */}
-          <Link
-            to="/"
-            className="cc-brand"
-            onClick={closeMenu}
-          >
+        {/* Separate Brand Section */}
+        <div className="cc-navbar">
+          <Link to="/" className="cc-brand">
             <div className="cc-brand-name">
               craft<span>.</span>corner<span>.08</span>
             </div>
@@ -320,38 +270,24 @@ function Navbar({ cartCount = 0 }) {
               Little things, big happiness
             </div>
           </Link>
+        </div>
 
-          {/* Mobile Menu */}
-          <button
-            className="cc-menu-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? "×" : "☰"}
-          </button>
+        {/* Separate Single-Line Navigation */}
+        <div className="cc-nav-section">
 
-          {/* Navigation Links */}
-          <div
-            className={`cc-nav-links ${menuOpen ? "open" : ""}`}
-          >
+          <div className="cc-nav-links">
             {navLinks.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
                 end={item.path === "/"}
-                onClick={closeMenu}
               >
                 {item.name}
               </NavLink>
             ))}
           </div>
 
-          {/* Shopping Cart */}
-          <Link
-            to="/cart"
-            className="cc-cart-link"
-            onClick={closeMenu}
-          >
+          <Link to="/cart" className="cc-cart-link">
             <span>♡</span>
             CART
             <span className="cc-cart-count">
@@ -359,7 +295,7 @@ function Navbar({ cartCount = 0 }) {
             </span>
           </Link>
 
-        </nav>
+        </div>
       </header>
     </>
   );
