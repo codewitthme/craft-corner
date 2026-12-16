@@ -104,14 +104,14 @@ function Earrings({ addToCart }) {
           background: #f8f6f0;
           color: #344234;
           min-height: 100vh;
+          width: 100%;
+          overflow-x: hidden;
           font-family: 'Trebuchet MS', Arial, sans-serif;
         }
 
         .earring-boutique * {
           box-sizing: border-box;
         }
-
-        /* HERO */
 
         .earring-intro {
           padding: 65px 20px 45px;
@@ -130,7 +130,7 @@ function Earrings({ addToCart }) {
 
         .earring-intro h1 {
           font-family: Georgia, serif;
-          font-size: clamp(40px, 5vw, 65px);
+          font-size: clamp(36px, 5vw, 65px);
           font-weight: 400;
           margin: 0;
           line-height: 1.2;
@@ -166,9 +166,8 @@ function Earrings({ addToCart }) {
           background: #c8cebd;
         }
 
-        /* COLLECTION */
-
         .earring-collection {
+          width: 100%;
           max-width: 1200px;
           margin: auto;
           padding: 35px 30px 90px;
@@ -178,6 +177,7 @@ function Earrings({ addToCart }) {
           display: flex;
           justify-content: space-between;
           align-items: end;
+          gap: 12px;
           border-bottom: 1px solid #dfe1d7;
           padding-bottom: 22px;
           margin-bottom: 35px;
@@ -201,9 +201,8 @@ function Earrings({ addToCart }) {
           color: #85877d;
           font-size: 10px;
           letter-spacing: 1px;
+          white-space: nowrap;
         }
-
-        /* GRID */
 
         .earring-grid {
           display: grid;
@@ -212,6 +211,7 @@ function Earrings({ addToCart }) {
         }
 
         .earring-card {
+          min-width: 0;
           background: white;
           border: 1px solid #ebe9e1;
           overflow: hidden;
@@ -296,6 +296,7 @@ function Earrings({ addToCart }) {
           font-family: Georgia, serif;
           font-size: 23px;
           color: #53624d;
+          white-space: nowrap;
         }
 
         .earring-add {
@@ -315,8 +316,6 @@ function Earrings({ addToCart }) {
           background: #455540;
           border-color: #455540;
         }
-
-        /* BANNER */
 
         .earring-banner {
           background: #e9ede3;
@@ -356,8 +355,6 @@ function Earrings({ addToCart }) {
           margin-top: 15px;
         }
 
-        /* POPUP */
-
         .earring-overlay {
           position: fixed;
           inset: 0;
@@ -381,6 +378,7 @@ function Earrings({ addToCart }) {
           position: relative;
           animation: earringOpen .3s ease;
           box-shadow: 0 20px 70px rgba(0,0,0,.25);
+          overscroll-behavior: contain;
         }
 
         @keyframes earringOpen {
@@ -411,6 +409,7 @@ function Earrings({ addToCart }) {
         }
 
         .earring-modal-content {
+          min-width: 0;
           padding: 55px 40px;
           display: flex;
           flex-direction: column;
@@ -486,11 +485,9 @@ function Earrings({ addToCart }) {
           color: white;
         }
 
-        /* TABLET */
-
         @media(max-width:900px) {
           .earring-grid {
-            grid-template-columns: repeat(2,minmax(0,1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 25px 18px;
           }
 
@@ -499,88 +496,103 @@ function Earrings({ addToCart }) {
           }
         }
 
-        /* MOBILE */
-
         @media(max-width:600px) {
           .earring-intro {
-            padding: 50px 15px 35px;
+            padding: 45px 15px 32px;
           }
 
           .earring-intro-label {
             font-size: 8px;
             letter-spacing: 3px;
+            margin-bottom: 15px;
           }
 
           .earring-intro h1 {
-            font-size: 39px;
+            font-size: clamp(32px, 8vw, 39px);
           }
 
           .earring-intro p {
             font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+          }
+
+          .earring-decoration {
+            margin-top: 18px;
           }
 
           .earring-collection {
-            padding: 30px 13px 55px;
+            padding: 28px 12px 55px;
           }
 
           .earring-heading {
             align-items: center;
-            margin-bottom: 23px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
           }
 
           .earring-heading h2 {
-            font-size: 25px;
+            font-size: clamp(20px, 5vw, 25px);
           }
 
           .earring-heading small {
-            font-size: 8px;
-            letter-spacing: 2px;
+            font-size: 7px;
+            letter-spacing: 1.5px;
           }
 
           .earring-count {
-            font-size: 9px;
+            font-size: 8px;
+            letter-spacing: 0;
           }
 
           .earring-grid {
-            grid-template-columns: repeat(2,minmax(0,1fr));
-            gap: 17px 10px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 10px;
+          }
+
+          .earring-card:hover {
+            transform: none;
+            box-shadow: none;
           }
 
           .earring-image {
-            height: 190px;
-            padding: 9px;
+            height: clamp(145px, 43vw, 200px);
+            padding: 8px;
           }
 
           .earring-info {
-            padding: 13px 10px 14px;
+            padding: 12px 9px 13px;
           }
 
           .earring-category {
             font-size: 7px;
-            letter-spacing: 1px;
+            letter-spacing: .7px;
           }
 
           .earring-info h3 {
-            font-size: 16px;
-            min-height: 46px;
-            margin: 7px 0 12px;
+            font-size: clamp(14px, 3.8vw, 16px);
+            line-height: 1.35;
+            min-height: 44px;
+            margin: 7px 0 10px;
           }
 
           .earring-bottom-row {
-            display: block;
-            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 9px;
+            padding-top: 10px;
           }
 
           .earring-price {
-            display: block;
             font-size: 19px;
-            margin-bottom: 10px;
           }
 
           .earring-add {
             width: 100%;
-            padding: 10px 5px;
+            padding: 11px 4px;
             font-size: 8px;
+            letter-spacing: .5px;
           }
 
           .earring-view {
@@ -588,59 +600,115 @@ function Earrings({ addToCart }) {
           }
 
           .earring-banner {
-            padding: 48px 15px;
+            padding: 45px 15px;
+          }
+
+          .earring-banner small {
+            font-size: 8px;
+            letter-spacing: 2px;
           }
 
           .earring-banner h2 {
-            font-size: 29px;
+            font-size: 28px;
+            line-height: 1.3;
           }
 
           .earring-banner p {
             font-size: 12px;
           }
 
+          .earring-overlay {
+            padding: 12px;
+          }
+
           .earring-modal {
             grid-template-columns: 1fr;
-            max-width: 400px;
+            max-width: 420px;
+            max-height: 92vh;
           }
 
           .earring-modal-image {
-            min-height: 250px;
-            height: 250px;
-            padding: 15px;
+            min-height: 0;
+            height: clamp(190px, 48vw, 250px);
+            padding: 12px;
+          }
+
+          .earring-modal-image img {
+            max-height: 100%;
           }
 
           .earring-modal-content {
-            padding: 25px 22px;
+            padding: 22px 20px 24px;
           }
 
           .earring-modal-content h2 {
-            font-size: 27px;
-            margin: 12px 0;
+            font-size: 25px;
+            margin: 10px 0;
           }
 
           .earring-modal-content p {
             font-size: 13px;
+            line-height: 1.7;
+            margin: 5px 0;
           }
 
           .earring-modal-price {
             font-size: 23px;
-            margin: 12px 0 18px;
+            margin: 12px 0 16px;
+          }
+
+          .earring-modal-add {
+            padding: 14px;
+          }
+
+          .earring-close {
+            top: 9px;
+            right: 9px;
+            width: 33px;
+            height: 33px;
           }
         }
 
         @media(max-width:350px) {
+          .earring-collection {
+            padding-left: 9px;
+            padding-right: 9px;
+          }
+
           .earring-grid {
-            grid-template-columns: 1fr;
+            gap: 12px 8px;
           }
 
           .earring-image {
-            height: 260px;
+            height: 145px;
+          }
+
+          .earring-info {
+            padding: 10px 7px;
+          }
+
+          .earring-info h3 {
+            font-size: 14px;
+          }
+
+          .earring-heading h2 {
+            font-size: 19px;
+          }
+
+          .earring-count {
+            font-size: 7px;
+          }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+          .earring-boutique *,
+          .earring-boutique *::before,
+          .earring-boutique *::after {
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
           }
         }
       `}</style>
-
-      {/* HERO */}
 
       <section className="earring-intro">
         <span className="earring-intro-label">
@@ -666,10 +734,7 @@ function Earrings({ addToCart }) {
         </div>
       </section>
 
-      {/* COLLECTION */}
-
       <section className="earring-collection">
-
         <div className="earring-heading">
           <div>
             <small>HANDCRAFTED WITH LOVE</small>
@@ -682,18 +747,25 @@ function Earrings({ addToCart }) {
         </div>
 
         <div className="earring-grid">
-
           {earrings.map((product) => (
             <div className="earring-card" key={product.id}>
-
               <div
                 className="earring-image"
                 onClick={() => setSelectedProduct(product)}
                 title="View product details"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedProduct(product);
+                  }
+                }}
               >
                 <img
                   src={product.image}
                   alt={product.name}
+                  loading="lazy"
                 />
 
                 <span className="earring-view">
@@ -702,7 +774,6 @@ function Earrings({ addToCart }) {
               </div>
 
               <div className="earring-info">
-
                 <span className="earring-category">
                   Handmade Earrings
                 </span>
@@ -710,7 +781,6 @@ function Earrings({ addToCart }) {
                 <h3>{product.name}</h3>
 
                 <div className="earring-bottom-row">
-
                   <span className="earring-price">
                     ₹{product.price}
                   </span>
@@ -727,16 +797,12 @@ function Earrings({ addToCart }) {
                       ? "ADDED ✓"
                       : "ADD TO CART +"}
                   </button>
-
                 </div>
               </div>
             </div>
           ))}
-
         </div>
       </section>
-
-      {/* BOTTOM BANNER */}
 
       <section className="earring-banner">
         <small>A LITTLE PIECE OF ELEGANCE</small>
@@ -754,22 +820,19 @@ function Earrings({ addToCart }) {
         <div className="earring-heart">♡</div>
       </section>
 
-      {/* PRODUCT POPUP */}
-
       {selectedProduct && (
         <div
           className="earring-overlay"
           onClick={() => setSelectedProduct(null)}
         >
-
           <div
             className="earring-modal"
             onClick={(e) => e.stopPropagation()}
           >
-
             <button
               className="earring-close"
               onClick={() => setSelectedProduct(null)}
+              aria-label="Close product details"
             >
               ×
             </button>
@@ -782,7 +845,6 @@ function Earrings({ addToCart }) {
             </div>
 
             <div className="earring-modal-content">
-
               <small>HANDMADE WITH LOVE</small>
 
               <h2>{selectedProduct.name}</h2>
@@ -805,12 +867,10 @@ function Earrings({ addToCart }) {
                   ? "ADDED TO CART ✓"
                   : "ADD TO CART +"}
               </button>
-
             </div>
           </div>
         </div>
       )}
-
     </div>
   );
 }

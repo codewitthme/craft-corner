@@ -63,13 +63,15 @@ Thank you for choosing craft.corner.08! 🌸
 
   const inputStyle = {
     width: "100%",
-    padding: "13px",
+    padding: "13px 14px",
     border: "1px solid #d9dfd3",
     borderRadius: "8px",
     background: "#fff",
     fontSize: "14px",
     boxSizing: "border-box",
-    outline: "none"
+    outline: "none",
+    color: "#354536",
+    fontFamily: "Arial, sans-serif"
   };
 
   const labelStyle = {
@@ -90,10 +92,19 @@ Thank you for choosing craft.corner.08! 🌸
       <style>{`
         .cart-page {
           min-height: 100vh;
+          width: 100%;
           padding: 60px 8%;
           background: #F7F4EC;
           color: #343B32;
           font-family: Arial, sans-serif;
+          box-sizing: border-box;
+          overflow-x: hidden;
+        }
+
+        .cart-page *,
+        .cart-page *::before,
+        .cart-page *::after {
+          box-sizing: border-box;
         }
 
         .cart-page h1 {
@@ -101,7 +112,7 @@ Thank you for choosing craft.corner.08! 🌸
           font-family: Georgia, serif;
           font-size: 38px;
           font-weight: 500;
-          margin-bottom: 45px;
+          margin: 0 0 45px;
           color: #343B32;
         }
 
@@ -137,6 +148,7 @@ Thank you for choosing craft.corner.08! 🌸
           margin-bottom: 18px;
           border-radius: 5px;
           transition: 0.3s;
+          min-width: 0;
         }
 
         .cart-item:hover {
@@ -146,12 +158,14 @@ Thank you for choosing craft.corner.08! 🌸
         .cart-item img {
           width: 115px;
           height: 115px;
+          flex-shrink: 0;
           object-fit: cover;
           border-radius: 3px;
         }
 
         .cart-details {
           flex: 1;
+          min-width: 0;
         }
 
         .cart-details h3 {
@@ -159,18 +173,20 @@ Thank you for choosing craft.corner.08! 🌸
           font-size: 20px;
           font-weight: 500;
           color: #343B32;
-          margin-bottom: 8px;
+          margin: 0 0 8px;
+          overflow-wrap: anywhere;
         }
 
         .cart-details p {
           color: #69765F;
           font-weight: 600;
-          margin-bottom: 14px;
+          margin: 0 0 14px;
         }
 
-        .cart-item strong {
+        .cart-item > strong {
           color: #343B32;
           font-size: 17px;
+          white-space: nowrap;
         }
 
         .quantity {
@@ -181,19 +197,26 @@ Thank you for choosing craft.corner.08! 🌸
         }
 
         .quantity button {
-          width: 30px;
-          height: 30px;
+          width: 34px;
+          height: 34px;
           background: #87927A;
           color: white;
           border: none;
           cursor: pointer;
-          font-size: 17px;
-          border-radius: 3px;
+          font-size: 18px;
+          border-radius: 4px;
+          transition: .2s;
+        }
+
+        .quantity button:hover {
+          background: #526b55;
         }
 
         .quantity span {
           color: #343B32;
           font-size: 14px;
+          min-width: 15px;
+          text-align: center;
         }
 
         .remove-btn {
@@ -206,26 +229,76 @@ Thank you for choosing craft.corner.08! 🌸
           text-decoration: underline;
         }
 
-        .cart-total {
-          text-align: right;
-          margin: 30px 0;
-          padding: 22px;
-          background: #EEEAE0;
-          border-radius: 4px;
+        .delivery-box {
+          background: #fffdf8;
+          padding: 28px;
+          border-radius: 12px;
+          margin-top: 30px;
+          border: 1px solid #e5e5dc;
         }
 
-        .cart-total h2 {
+        .delivery-box h2 {
+          color: #354536;
           font-family: Georgia, serif;
-          color: #343B32;
-          font-weight: 500;
+          margin: 0 0 25px;
           font-size: 25px;
+        }
+
+        .cart-input:focus,
+        .cart-select:focus {
+          border-color: #87927A !important;
+          box-shadow: 0 0 0 3px rgba(135,146,122,.12);
+        }
+
+        .order-summary {
+          background: #f5f3ec;
+          padding: 25px;
+          border-radius: 12px;
+          margin-top: 20px;
+          color: #354536;
+        }
+
+        .order-summary h2 {
+          font-family: Georgia, serif;
+          font-size: 24px;
+          font-weight: 500;
+          margin: 0 0 22px;
+        }
+
+        .summary-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 15px;
+          font-size: 15px;
+        }
+
+        .summary-row strong {
+          white-space: nowrap;
+        }
+
+        .order-summary hr {
+          border: none;
+          border-top: 1px solid #d9dfd3;
+          margin: 18px 0;
+        }
+
+        .grand-total {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin-top: 15px;
+          font-size: 21px;
+          font-weight: bold;
         }
 
         .whatsapp-btn {
           display: block;
           width: 100%;
           margin: 25px 0 0;
-          padding: 15px;
+          padding: 16px;
           background: #526b55;
           color: white;
           border: none;
@@ -245,72 +318,134 @@ Thank you for choosing craft.corner.08! 🌸
           cursor: not-allowed;
         }
 
-        .delivery-box {
-          background: #fffdf8;
-          padding: 25px;
-          border-radius: 12px;
-          margin-top: 30px;
-          border: 1px solid #e5e5dc;
-        }
-
-        .delivery-box h2 {
-          color: #354536;
-          font-family: Georgia, serif;
-          margin-bottom: 25px;
-        }
-
-        .order-summary {
-          background: #f5f3ec;
-          padding: 22px;
-          border-radius: 12px;
-          margin-top: 20px;
-          color: #354536;
-        }
-
-        .summary-row {
-          display: flex;
-          justify-content: space-between;
-          margin-bottom: 15px;
-        }
-
-        .grand-total {
-          display: flex;
-          justify-content: space-between;
-          margin-top: 15px;
-          font-size: 20px;
-          font-weight: bold;
-        }
-
-        @media (max-width: 600px) {
+        @media(max-width: 900px) {
           .cart-page {
-            padding: 40px 5%;
+            padding: 45px 5%;
+          }
+        }
+
+        @media(max-width: 600px) {
+          .cart-page {
+            padding: 35px 13px 50px;
           }
 
           .cart-page h1 {
-            font-size: 30px;
+            font-size: 29px;
+            margin-bottom: 30px;
+          }
+
+          .empty-cart {
+            padding: 45px 15px;
           }
 
           .cart-item {
-            gap: 13px;
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1fr);
+            gap: 12px;
             padding: 13px;
-            flex-wrap: wrap;
+            align-items: start;
           }
 
           .cart-item img {
-            width: 85px;
-            height: 85px;
+            width: 82px;
+            height: 95px;
+            grid-row: span 2;
           }
 
           .cart-details h3 {
             font-size: 16px;
+            line-height: 1.4;
           }
 
-          .cart-item strong {
-            margin-left: auto;
+          .cart-details p {
+            font-size: 14px;
+            margin-bottom: 10px;
           }
 
-          .cart-total h2 {
-            font-size: 21px;
+          .quantity {
+            gap: 12px;
+            margin-bottom: 10px;
+          }
+
+          .quantity button {
+            width: 32px;
+            height: 32px;
+          }
+
+          .cart-item > strong {
+            grid-column: 2;
+            font-size: 15px;
+            justify-self: start;
+          }
+
+          .delivery-box {
+            padding: 19px 14px;
+            margin-top: 23px;
+            border-radius: 9px;
+          }
+
+          .delivery-box h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+          }
+
+          .delivery-box input,
+          .delivery-box textarea,
+          .delivery-box select {
+            font-size: 14px !important;
+          }
+
+          .order-summary {
+            padding: 19px 15px;
+            margin-top: 18px;
+          }
+
+          .order-summary h2 {
+            font-size: 22px;
+          }
+
+          .summary-row {
+            font-size: 14px;
+          }
+
+          .grand-total {
+            font-size: 19px;
+          }
+
+          .whatsapp-btn {
+            padding: 15px 10px;
+            font-size: 14px;
+            margin-top: 20px;
+          }
+        }
+
+        @media(max-width: 350px) {
+          .cart-page {
+            padding-left: 9px;
+            padding-right: 9px;
+          }
+
+          .cart-item {
+            grid-template-columns: 70px minmax(0, 1fr);
+            gap: 9px;
+            padding: 10px;
+          }
+
+          .cart-item img {
+            width: 70px;
+            height: 85px;
+          }
+
+          .cart-details h3 {
+            font-size: 14px;
+          }
+
+          .delivery-box {
+            padding: 16px 11px;
+          }
+
+          .grand-total {
+            font-size: 17px;
           }
         }
       `}</style>
@@ -336,6 +471,7 @@ Thank you for choosing craft.corner.08! 🌸
                   <button
                     type="button"
                     onClick={() => updateQuantity(item.id, -1)}
+                    aria-label={`Decrease quantity of ${item.name}`}
                   >
                     -
                   </button>
@@ -345,6 +481,7 @@ Thank you for choosing craft.corner.08! 🌸
                   <button
                     type="button"
                     onClick={() => updateQuantity(item.id, 1)}
+                    aria-label={`Increase quantity of ${item.name}`}
                   >
                     +
                   </button>
@@ -374,8 +511,12 @@ Thank you for choosing craft.corner.08! 🌸
               }}
             >
               <div style={fieldStyle}>
-                <label style={labelStyle}>Full Name *</label>
+                <label style={labelStyle} htmlFor="customer-name">
+                  Full Name *
+                </label>
                 <input
+                  id="customer-name"
+                  className="cart-input"
                   style={inputStyle}
                   type="text"
                   name="name"
@@ -387,8 +528,12 @@ Thank you for choosing craft.corner.08! 🌸
               </div>
 
               <div style={fieldStyle}>
-                <label style={labelStyle}>Email Address *</label>
+                <label style={labelStyle} htmlFor="customer-email">
+                  Email Address *
+                </label>
                 <input
+                  id="customer-email"
+                  className="cart-input"
                   style={inputStyle}
                   type="email"
                   name="email"
@@ -400,8 +545,12 @@ Thank you for choosing craft.corner.08! 🌸
               </div>
 
               <div style={fieldStyle}>
-                <label style={labelStyle}>Phone Number *</label>
+                <label style={labelStyle} htmlFor="customer-phone">
+                  Phone Number *
+                </label>
                 <input
+                  id="customer-phone"
+                  className="cart-input"
                   style={inputStyle}
                   type="tel"
                   name="phone"
@@ -415,9 +564,17 @@ Thank you for choosing craft.corner.08! 🌸
               </div>
 
               <div style={fieldStyle}>
-                <label style={labelStyle}>Complete Address *</label>
+                <label style={labelStyle} htmlFor="customer-address">
+                  Complete Address *
+                </label>
                 <textarea
-                  style={{ ...inputStyle, minHeight: "90px", resize: "vertical" }}
+                  id="customer-address"
+                  className="cart-input"
+                  style={{
+                    ...inputStyle,
+                    minHeight: "90px",
+                    resize: "vertical"
+                  }}
                   name="address"
                   placeholder="House no., Street, Area, Landmark"
                   value={customer.address}
@@ -427,8 +584,12 @@ Thank you for choosing craft.corner.08! 🌸
               </div>
 
               <div style={fieldStyle}>
-                <label style={labelStyle}>City *</label>
+                <label style={labelStyle} htmlFor="customer-city">
+                  City *
+                </label>
                 <input
+                  id="customer-city"
+                  className="cart-input"
                   style={inputStyle}
                   type="text"
                   name="city"
@@ -440,8 +601,12 @@ Thank you for choosing craft.corner.08! 🌸
               </div>
 
               <div style={fieldStyle}>
-                <label style={labelStyle}>State *</label>
+                <label style={labelStyle} htmlFor="customer-state">
+                  State *
+                </label>
                 <input
+                  id="customer-state"
+                  className="cart-input"
                   style={inputStyle}
                   type="text"
                   name="state"
@@ -453,8 +618,12 @@ Thank you for choosing craft.corner.08! 🌸
               </div>
 
               <div style={fieldStyle}>
-                <label style={labelStyle}>PIN Code *</label>
+                <label style={labelStyle} htmlFor="customer-pincode">
+                  PIN Code *
+                </label>
                 <input
+                  id="customer-pincode"
+                  className="cart-input"
                   style={inputStyle}
                   type="text"
                   name="pincode"
@@ -468,9 +637,13 @@ Thank you for choosing craft.corner.08! 🌸
               </div>
 
               <div style={fieldStyle}>
-                <label style={labelStyle}>Delivery Location *</label>
+                <label style={labelStyle} htmlFor="shipping-location">
+                  Delivery Location *
+                </label>
 
                 <select
+                  id="shipping-location"
+                  className="cart-select"
                   style={inputStyle}
                   value={shippingLocation}
                   onChange={(e) => setShippingLocation(e.target.value)}

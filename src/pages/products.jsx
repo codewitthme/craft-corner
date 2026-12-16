@@ -160,17 +160,24 @@ function Product({ addToCart }) {
 
   return (
     <div className="boutique-page">
-
       <style>{`
         .boutique-page {
           background: #f8f6f0;
           color: #344234;
           min-height: 100vh;
+          width: 100%;
+          overflow-x: hidden;
           font-family: 'Trebuchet MS', Arial, sans-serif;
         }
 
-        .boutique-page * {
+        .boutique-page *,
+        .boutique-page *::before,
+        .boutique-page *::after {
           box-sizing: border-box;
+        }
+
+        .boutique-page img {
+          max-width: 100%;
         }
 
         /* INTRO */
@@ -232,6 +239,7 @@ function Product({ addToCart }) {
         /* COLLECTION */
 
         .collection-section {
+          width: 100%;
           max-width: 1320px;
           margin: auto;
           padding: 35px 35px 90px;
@@ -244,6 +252,7 @@ function Product({ addToCart }) {
           border-bottom: 1px solid #dfe1d7;
           padding-bottom: 22px;
           margin-bottom: 35px;
+          gap: 12px;
         }
 
         .collection-heading small {
@@ -264,6 +273,7 @@ function Product({ addToCart }) {
           font-size: 11px;
           letter-spacing: 1px;
           color: #85877d;
+          white-space: nowrap;
         }
 
         /* PRODUCT GRID */
@@ -275,6 +285,7 @@ function Product({ addToCart }) {
         }
 
         .boutique-card {
+          min-width: 0;
           background: #fff;
           border: 1px solid #ebe9e1;
           transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -345,6 +356,7 @@ function Product({ addToCart }) {
           margin: 9px 0 16px;
           min-height: 58px;
           color: #394639;
+          overflow-wrap: anywhere;
         }
 
         .boutique-bottom {
@@ -360,6 +372,7 @@ function Product({ addToCart }) {
           font-family: Georgia, serif;
           font-size: 23px;
           color: #53624d;
+          white-space: nowrap;
         }
 
         .boutique-add {
@@ -435,6 +448,7 @@ function Product({ addToCart }) {
           justify-content: center;
           align-items: center;
           padding: 20px;
+          overflow-y: auto;
         }
 
         .boutique-modal {
@@ -563,39 +577,53 @@ function Product({ addToCart }) {
           .boutique-image {
             height: 290px;
           }
+
+          .collection-section {
+            padding-left: 22px;
+            padding-right: 22px;
+          }
         }
 
         /* MOBILE */
 
         @media (max-width: 600px) {
           .boutique-intro {
-            padding: 50px 15px 35px;
+            padding: 45px 16px 32px;
           }
 
           .intro-label {
             font-size: 8px;
             letter-spacing: 3px;
+            margin-bottom: 14px;
           }
 
           .boutique-intro h1 {
-            font-size: 39px;
+            font-size: clamp(30px, 8vw, 39px);
+            line-height: 1.2;
           }
 
           .intro-description {
             font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+          }
+
+          .intro-decoration {
+            margin-top: 18px;
           }
 
           .collection-section {
-            padding: 30px 13px 55px;
+            padding: 28px 13px 50px;
           }
 
           .collection-heading {
             align-items: center;
-            margin-bottom: 23px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
           }
 
           .collection-heading h2 {
-            font-size: 25px;
+            font-size: clamp(20px, 5.2vw, 25px);
           }
 
           .collection-heading small {
@@ -604,21 +632,27 @@ function Product({ addToCart }) {
           }
 
           .collection-count {
-            font-size: 9px;
+            font-size: 8px;
+            letter-spacing: 0.5px;
           }
 
           .boutique-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 17px 10px;
+            gap: 16px 10px;
+          }
+
+          .boutique-card:hover {
+            transform: none;
+            box-shadow: none;
           }
 
           .boutique-image {
-            height: 190px;
-            padding: 9px;
+            height: clamp(145px, 43vw, 195px);
+            padding: 8px;
           }
 
           .boutique-info {
-            padding: 13px 10px 14px;
+            padding: 12px 10px 13px;
           }
 
           .boutique-category {
@@ -627,26 +661,30 @@ function Product({ addToCart }) {
           }
 
           .boutique-info h3 {
-            font-size: 16px;
-            min-height: 46px;
-            margin: 7px 0 12px;
+            font-size: clamp(14px, 3.8vw, 16px);
+            line-height: 1.35;
+            min-height: 42px;
+            margin: 7px 0 10px;
           }
 
           .boutique-bottom {
-            display: block;
-            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 9px;
+            padding-top: 11px;
           }
 
           .boutique-price {
-            display: block;
             font-size: 19px;
-            margin-bottom: 10px;
           }
 
           .boutique-add {
             width: 100%;
-            padding: 10px 5px;
+            min-height: 38px;
+            padding: 9px 4px;
             font-size: 8px;
+            letter-spacing: 0.5px;
           }
 
           .image-view {
@@ -654,49 +692,129 @@ function Product({ addToCart }) {
           }
 
           .boutique-banner {
-            padding: 48px 15px;
+            padding: 45px 17px;
+          }
+
+          .banner-label {
+            font-size: 8px;
+            letter-spacing: 2px;
           }
 
           .boutique-banner h2 {
-            font-size: 29px;
+            font-size: clamp(25px, 7vw, 30px);
+            line-height: 1.3;
           }
 
           .boutique-banner p {
             font-size: 12px;
+            line-height: 1.8;
+          }
+
+          /* MOBILE POPUP */
+
+          .boutique-overlay {
+            padding: 12px;
+            align-items: center;
           }
 
           .boutique-modal {
-            grid-template-columns: 1fr;
-            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 420px;
+            max-height: 92dvh;
+            overflow-y: auto;
           }
 
           .boutique-modal-image {
-            min-height: 250px;
-            height: 250px;
+            min-height: 0;
+            height: clamp(190px, 48vh, 270px);
+            flex-shrink: 0;
             padding: 15px;
           }
 
+          .boutique-modal-image img {
+            height: 100%;
+            max-height: 100%;
+          }
+
           .boutique-modal-content {
-            padding: 25px 22px;
+            padding: 22px 20px 25px;
+          }
+
+          .modal-label {
+            font-size: 8px;
+            letter-spacing: 2px;
           }
 
           .boutique-modal-content h2 {
-            font-size: 27px;
-            margin: 12px 0;
+            font-size: 25px;
+            margin: 10px 0;
           }
 
           .boutique-modal-content p {
             font-size: 13px;
+            line-height: 1.7;
+            margin: 5px 0;
+          }
+
+          .modal-price {
+            font-size: 25px;
+            margin: 15px 0 18px;
+          }
+
+          .modal-add-button {
+            padding: 14px;
+            font-size: 10px;
+          }
+
+          .modal-close {
+            position: sticky;
+            float: right;
+            align-self: flex-end;
+            margin-bottom: -36px;
+            top: 8px;
+            right: 8px;
           }
         }
 
-        @media (max-width: 350px) {
-          .boutique-grid {
-            grid-template-columns: 1fr;
+        @media (max-width: 360px) {
+          .collection-section {
+            padding-left: 9px;
+            padding-right: 9px;
           }
 
-          .boutique-image {
-            height: 260px;
+          .boutique-grid {
+            gap: 13px 8px;
+          }
+
+          .boutique-info {
+            padding: 10px 8px 11px;
+          }
+
+          .boutique-info h3 {
+            font-size: 14px;
+          }
+
+          .boutique-price {
+            font-size: 17px;
+          }
+
+          .collection-heading h2 {
+            font-size: 19px;
+          }
+
+          .collection-count {
+            font-size: 7px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .boutique-page *,
+          .boutique-page *::before,
+          .boutique-page *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
           }
         }
       `}</style>
@@ -728,7 +846,6 @@ function Product({ addToCart }) {
       {/* COLLECTION */}
 
       <section className="collection-section">
-
         <div className="collection-heading">
           <div>
             <small>MADE WITH LOVE</small>
@@ -741,14 +858,20 @@ function Product({ addToCart }) {
         </div>
 
         <div className="boutique-grid">
-
           {products.map((product) => (
             <div className="boutique-card" key={product.id}>
-
               <div
                 className="boutique-image"
                 onClick={() => setSelectedProduct(product)}
                 title="View product details"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedProduct(product);
+                  }
+                }}
               >
                 <img
                   src={product.image}
@@ -761,7 +884,6 @@ function Product({ addToCart }) {
               </div>
 
               <div className="boutique-info">
-
                 <span className="boutique-category">
                   {product.category}
                 </span>
@@ -769,7 +891,6 @@ function Product({ addToCart }) {
                 <h3>{product.name}</h3>
 
                 <div className="boutique-bottom">
-
                   <span className="boutique-price">
                     ₹{product.price}
                   </span>
@@ -786,12 +907,10 @@ function Product({ addToCart }) {
                       ? "ADDED ✓"
                       : "ADD TO CART +"}
                   </button>
-
                 </div>
               </div>
             </div>
           ))}
-
         </div>
       </section>
 
@@ -827,10 +946,10 @@ function Product({ addToCart }) {
             className="boutique-modal"
             onClick={(e) => e.stopPropagation()}
           >
-
             <button
               className="modal-close"
               onClick={() => setSelectedProduct(null)}
+              aria-label="Close product details"
             >
               ×
             </button>
@@ -843,18 +962,13 @@ function Product({ addToCart }) {
             </div>
 
             <div className="boutique-modal-content">
-
               <span className="modal-label">
                 {selectedProduct.category}
               </span>
 
-              <h2>
-                {selectedProduct.name}
-              </h2>
+              <h2>{selectedProduct.name}</h2>
 
-              <p>
-                {selectedProduct.description}
-              </p>
+              <p>{selectedProduct.description}</p>
 
               <div className="modal-price">
                 ₹{selectedProduct.price}
@@ -866,12 +980,10 @@ function Product({ addToCart }) {
               >
                 ADD TO CART +
               </button>
-
             </div>
           </div>
         </div>
       )}
-
     </div>
   );
 }

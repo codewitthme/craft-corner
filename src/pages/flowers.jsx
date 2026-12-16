@@ -86,11 +86,19 @@ function Flowers({ addToCart }) {
           background: #f8f6f0;
           color: #344234;
           min-height: 100vh;
+          width: 100%;
+          overflow-x: hidden;
           font-family: 'Trebuchet MS', Arial, sans-serif;
         }
 
-        .flower-boutique * {
+        .flower-boutique *,
+        .flower-boutique *::before,
+        .flower-boutique *::after {
           box-sizing: border-box;
+        }
+
+        .flower-boutique img {
+          max-width: 100%;
         }
 
         /* HERO */
@@ -151,6 +159,7 @@ function Flowers({ addToCart }) {
         /* COLLECTION */
 
         .flower-collection {
+          width: 100%;
           max-width: 1200px;
           margin: auto;
           padding: 35px 30px 90px;
@@ -160,6 +169,7 @@ function Flowers({ addToCart }) {
           display: flex;
           justify-content: space-between;
           align-items: end;
+          gap: 12px;
           border-bottom: 1px solid #dfe1d7;
           padding-bottom: 22px;
           margin-bottom: 35px;
@@ -183,6 +193,7 @@ function Flowers({ addToCart }) {
           color: #85877d;
           font-size: 10px;
           letter-spacing: 1px;
+          white-space: nowrap;
         }
 
         /* GRID */
@@ -194,6 +205,7 @@ function Flowers({ addToCart }) {
         }
 
         .flower-card {
+          min-width: 0;
           background: white;
           border: 1px solid #ebe9e1;
           overflow: hidden;
@@ -263,6 +275,7 @@ function Flowers({ addToCart }) {
           line-height: 1.4;
           margin: 9px 0 16px;
           min-height: 58px;
+          overflow-wrap: anywhere;
         }
 
         .flower-bottom-row {
@@ -278,6 +291,7 @@ function Flowers({ addToCart }) {
           font-family: Georgia, serif;
           font-size: 23px;
           color: #53624d;
+          white-space: nowrap;
         }
 
         .flower-add {
@@ -350,6 +364,7 @@ function Flowers({ addToCart }) {
           align-items: center;
           justify-content: center;
           padding: 20px;
+          overflow-y: auto;
         }
 
         .flower-modal {
@@ -479,39 +494,53 @@ function Flowers({ addToCart }) {
           .flower-image {
             height: 290px;
           }
+
+          .flower-collection {
+            padding-left: 22px;
+            padding-right: 22px;
+          }
         }
 
         /* MOBILE */
 
         @media(max-width:600px) {
           .flower-intro {
-            padding: 50px 15px 35px;
+            padding: 45px 16px 32px;
           }
 
           .flower-intro-label {
             font-size: 8px;
             letter-spacing: 3px;
+            margin-bottom: 14px;
           }
 
           .flower-intro h1 {
-            font-size: 39px;
+            font-size: clamp(30px, 8vw, 39px);
+            line-height: 1.2;
           }
 
           .flower-intro p {
             font-size: 13px;
+            line-height: 1.8;
+            margin-top: 15px;
+          }
+
+          .flower-decoration {
+            margin-top: 18px;
           }
 
           .flower-collection {
-            padding: 30px 13px 55px;
+            padding: 28px 13px 50px;
           }
 
           .flower-heading {
             align-items: center;
-            margin-bottom: 23px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
           }
 
           .flower-heading h2 {
-            font-size: 25px;
+            font-size: clamp(20px, 5.2vw, 25px);
           }
 
           .flower-heading small {
@@ -520,21 +549,27 @@ function Flowers({ addToCart }) {
           }
 
           .flower-count {
-            font-size: 9px;
+            font-size: 8px;
+            letter-spacing: .5px;
           }
 
           .flower-grid {
             grid-template-columns: repeat(2,minmax(0,1fr));
-            gap: 17px 10px;
+            gap: 16px 10px;
+          }
+
+          .flower-card:hover {
+            transform: none;
+            box-shadow: none;
           }
 
           .flower-image {
-            height: 190px;
-            padding: 9px;
+            height: clamp(145px, 43vw, 195px);
+            padding: 8px;
           }
 
           .flower-info {
-            padding: 13px 10px 14px;
+            padding: 12px 10px 13px;
           }
 
           .flower-category {
@@ -543,26 +578,30 @@ function Flowers({ addToCart }) {
           }
 
           .flower-info h3 {
-            font-size: 16px;
-            min-height: 46px;
-            margin: 7px 0 12px;
+            font-size: clamp(14px, 3.8vw, 16px);
+            line-height: 1.35;
+            min-height: 42px;
+            margin: 7px 0 10px;
           }
 
           .flower-bottom-row {
-            display: block;
-            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 9px;
+            padding-top: 11px;
           }
 
           .flower-price {
-            display: block;
             font-size: 19px;
-            margin-bottom: 10px;
           }
 
           .flower-add {
             width: 100%;
-            padding: 10px 5px;
+            min-height: 38px;
+            padding: 9px 4px;
             font-size: 8px;
+            letter-spacing: .5px;
           }
 
           .flower-view {
@@ -570,54 +609,117 @@ function Flowers({ addToCart }) {
           }
 
           .flower-banner {
-            padding: 48px 15px;
+            padding: 45px 17px;
+          }
+
+          .flower-banner small {
+            font-size: 8px;
+            letter-spacing: 2px;
           }
 
           .flower-banner h2 {
-            font-size: 29px;
+            font-size: clamp(25px, 7vw, 30px);
+            line-height: 1.3;
           }
 
           .flower-banner p {
             font-size: 12px;
+            line-height: 1.8;
+          }
+
+          /* MOBILE POPUP */
+
+          .flower-overlay {
+            padding: 12px;
           }
 
           .flower-modal {
-            grid-template-columns: 1fr;
-            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 420px;
+            max-height: 92dvh;
+            overflow-y: auto;
           }
 
           .flower-modal-image {
-            min-height: 250px;
-            height: 250px;
+            min-height: 0;
+            height: clamp(190px, 48vh, 270px);
+            flex-shrink: 0;
             padding: 15px;
           }
 
+          .flower-modal-image img {
+            height: 100%;
+            max-height: 100%;
+          }
+
           .flower-modal-content {
-            padding: 25px 22px;
+            padding: 22px 20px 25px;
+          }
+
+          .flower-modal-content small {
+            font-size: 8px;
+            letter-spacing: 2px;
           }
 
           .flower-modal-content h2 {
-            font-size: 27px;
-            margin: 12px 0;
+            font-size: 25px;
+            margin: 10px 0;
           }
 
           .flower-modal-content p {
             font-size: 13px;
+            line-height: 1.7;
           }
 
           .flower-modal-price {
-            font-size: 23px;
-            margin: 12px 0 18px;
+            font-size: 25px;
+            margin: 15px 0 18px;
+          }
+
+          .flower-modal-add {
+            padding: 14px;
           }
         }
 
-        @media(max-width:350px) {
-          .flower-grid {
-            grid-template-columns: 1fr;
+        @media(max-width:360px) {
+          .flower-collection {
+            padding-left: 9px;
+            padding-right: 9px;
           }
 
-          .flower-image {
-            height: 260px;
+          .flower-grid {
+            gap: 13px 8px;
+          }
+
+          .flower-info {
+            padding: 10px 8px 11px;
+          }
+
+          .flower-info h3 {
+            font-size: 14px;
+          }
+
+          .flower-price {
+            font-size: 17px;
+          }
+
+          .flower-heading h2 {
+            font-size: 19px;
+          }
+
+          .flower-count {
+            font-size: 7px;
+          }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+          .flower-boutique *,
+          .flower-boutique *::before,
+          .flower-boutique *::after {
+            animation-duration: .01ms !important;
+            transition-duration: .01ms !important;
           }
         }
       `}</style>
@@ -649,7 +751,6 @@ function Flowers({ addToCart }) {
       {/* COLLECTION */}
 
       <section className="flower-collection">
-
         <div className="flower-heading">
           <div>
             <small>HANDCRAFTED WITH LOVE</small>
@@ -662,14 +763,20 @@ function Flowers({ addToCart }) {
         </div>
 
         <div className="flower-grid">
-
           {flowerProducts.map((product) => (
             <div className="flower-card" key={product.id}>
-
               <div
                 className="flower-image"
                 onClick={() => setSelectedProduct(product)}
                 title="View product details"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedProduct(product);
+                  }
+                }}
               >
                 <img
                   src={product.image}
@@ -682,7 +789,6 @@ function Flowers({ addToCart }) {
               </div>
 
               <div className="flower-info">
-
                 <span className="flower-category">
                   Handmade Flowers
                 </span>
@@ -690,7 +796,6 @@ function Flowers({ addToCart }) {
                 <h3>{product.name}</h3>
 
                 <div className="flower-bottom-row">
-
                   <span className="flower-price">
                     ₹{product.price}
                   </span>
@@ -707,12 +812,10 @@ function Flowers({ addToCart }) {
                       ? "ADDED ✓"
                       : "ADD TO CART +"}
                   </button>
-
                 </div>
               </div>
             </div>
           ))}
-
         </div>
       </section>
 
@@ -741,15 +844,14 @@ function Flowers({ addToCart }) {
           className="flower-overlay"
           onClick={() => setSelectedProduct(null)}
         >
-
           <div
             className="flower-modal"
             onClick={(e) => e.stopPropagation()}
           >
-
             <button
               className="flower-close"
               onClick={() => setSelectedProduct(null)}
+              aria-label="Close product details"
             >
               ×
             </button>
@@ -762,7 +864,6 @@ function Flowers({ addToCart }) {
             </div>
 
             <div className="flower-modal-content">
-
               <small>HANDMADE WITH LOVE</small>
 
               <h2>{selectedProduct.name}</h2>
@@ -785,12 +886,10 @@ function Flowers({ addToCart }) {
                   ? "ADDED TO CART ✓"
                   : "ADD TO CART +"}
               </button>
-
             </div>
           </div>
         </div>
       )}
-
     </div>
   );
 }

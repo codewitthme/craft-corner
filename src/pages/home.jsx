@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -40,6 +41,7 @@ export default function Home() {
           color: #3e493c;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           overflow-x: hidden;
+          width: 100%;
         }
 
         .cc-home * {
@@ -47,6 +49,7 @@ export default function Home() {
         }
 
         /* HERO SECTION */
+
         .cc-hero {
           min-height: 640px;
           padding: 72px 8%;
@@ -140,7 +143,8 @@ export default function Home() {
           background: #e9ece3;
         }
 
-        /* HERO IMAGE SHOWCASE */
+        /* HERO IMAGE */
+
         .cc-hero-visual {
           display: flex;
           justify-content: center;
@@ -195,24 +199,13 @@ export default function Home() {
           border: 1px solid #e4e8dc;
         }
 
-        /* BRAND STORY */
+        /* BRAND INTRO */
+
         .cc-intro {
           padding: 90px 8% 70px;
           text-align: center;
           max-width: 780px;
           margin: 0 auto;
-        }
-
-        .cc-intro-logo {
-          width: 92px;
-          height: 92px;
-          object-fit: cover;
-          border-radius: 50%;
-          border: 3px solid #dce2d4;
-          padding: 3px;
-          background: #fff;
-          margin-bottom: 22px;
-          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
         }
 
         .cc-section-title {
@@ -230,7 +223,8 @@ export default function Home() {
           margin: 0;
         }
 
-        /* CATEGORIES GRID */
+        /* CATEGORIES */
+
         .cc-categories {
           padding: 20px 8% 90px;
           max-width: 1200px;
@@ -260,6 +254,7 @@ export default function Home() {
           display: flex;
           flex-direction: column;
           align-items: center;
+          min-width: 0;
         }
 
         .cc-cat-card:hover {
@@ -279,12 +274,6 @@ export default function Home() {
           justify-content: center;
           font-size: 22px;
           margin-bottom: 18px;
-          transition: background 0.25s ease, color 0.25s ease;
-        }
-
-        .cc-cat-card:hover .cc-cat-icon {
-          background: #354536;
-          color: #f5f1e8;
         }
 
         .cc-cat-card h3 {
@@ -299,6 +288,7 @@ export default function Home() {
           font-size: 13px;
           color: #7d8176;
           margin: 0 0 16px;
+          line-height: 1.5;
         }
 
         .cc-cat-link {
@@ -310,7 +300,8 @@ export default function Home() {
           margin-top: auto;
         }
 
-        /* HIGHLIGHTS STRIP */
+        /* HIGHLIGHTS */
+
         .cc-highlights {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -349,7 +340,8 @@ export default function Home() {
           margin: 0;
         }
 
-        /* CLOSING CTA CARD */
+        /* CTA */
+
         .cc-cta-section {
           padding: 85px 8%;
         }
@@ -372,27 +364,37 @@ export default function Home() {
           line-height: 1.75;
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
+
         @media (max-width: 960px) {
           .cc-cat-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .cc-hero {
+            gap: 35px;
+            padding: 60px 5%;
           }
         }
 
+        /* MOBILE */
+
         @media (max-width: 768px) {
           .cc-hero {
+            min-height: auto;
             grid-template-columns: 1fr;
             text-align: center;
-            padding: 56px 7%;
-            gap: 44px;
+            padding: 45px 20px 55px;
+            gap: 35px;
           }
 
           .cc-hero-content {
             margin: 0 auto;
+            width: 100%;
           }
 
           .cc-hero-desc {
-            margin: 0 auto 30px;
+            margin: 0 auto 25px;
           }
 
           .cc-hero-actions {
@@ -400,7 +402,7 @@ export default function Home() {
           }
 
           .cc-deco-ring {
-            max-width: 310px;
+            max-width: 290px;
           }
 
           .cc-float-pill {
@@ -410,15 +412,162 @@ export default function Home() {
             white-space: nowrap;
           }
 
+          .cc-intro {
+            padding: 60px 22px 45px;
+          }
+
+          .cc-categories {
+            padding: 20px 20px 60px;
+          }
+
+          .cc-cat-header {
+            margin-bottom: 28px;
+          }
+
           .cc-highlights {
             grid-template-columns: 1fr;
             gap: 28px;
+            padding: 42px 22px;
+          }
+
+          .cc-cta-section {
+            padding: 55px 20px;
           }
         }
 
+        /* SMALL MOBILE */
+
         @media (max-width: 480px) {
+          .cc-hero {
+            padding: 38px 17px 52px;
+            gap: 30px;
+          }
+
+          .cc-eyebrow {
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+          }
+
+          .cc-hero-title {
+            font-size: 37px;
+            line-height: 1.15;
+            margin-bottom: 16px;
+          }
+
+          .cc-hero-desc {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+          }
+
+          .cc-hero-actions {
+            gap: 10px;
+          }
+
+          .cc-btn-primary,
+          .cc-btn-secondary {
+            padding: 13px 15px;
+            font-size: 10px;
+            letter-spacing: 1px;
+          }
+
+          .cc-deco-ring {
+            max-width: 255px;
+            padding: 9px;
+          }
+
+          .cc-float-pill {
+            font-size: 10px;
+            padding: 9px 13px;
+          }
+
+          .cc-intro {
+            padding: 48px 18px 40px;
+          }
+
+          .cc-section-title {
+            font-size: 27px;
+            line-height: 1.25;
+          }
+
+          .cc-intro p {
+            font-size: 13px;
+            line-height: 1.8;
+          }
+
+          .cc-categories {
+            padding: 15px 14px 48px;
+          }
+
+          .cc-cat-header {
+            margin-bottom: 23px;
+          }
+
           .cc-cat-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+          }
+
+          .cc-cat-card {
+            padding: 21px 9px;
+            border-radius: 10px;
+          }
+
+          .cc-cat-icon {
+            width: 43px;
+            height: 43px;
+            font-size: 19px;
+            margin-bottom: 12px;
+          }
+
+          .cc-cat-card h3 {
+            font-size: 14px;
+            line-height: 1.35;
+          }
+
+          .cc-cat-card p {
+            font-size: 10px;
+            line-height: 1.5;
+          }
+
+          .cc-cat-link {
+            font-size: 9px;
+            letter-spacing: 1px;
+          }
+
+          .cc-highlights {
+            padding: 35px 20px;
+            gap: 24px;
+          }
+
+          .cc-highlight-item h3 {
+            font-size: 18px;
+          }
+
+          .cc-highlight-item p {
+            font-size: 12px;
+          }
+
+          .cc-cta-section {
+            padding: 42px 14px;
+          }
+
+          .cc-cta-box {
+            padding: 34px 17px;
+            border-radius: 12px;
+          }
+
+          .cc-cta-box p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .cc-home * {
+            transition: none !important;
           }
         }
       `}</style>
@@ -426,19 +575,25 @@ export default function Home() {
       {/* HERO */}
       <section className="cc-hero">
         <div className="cc-hero-content">
-          <span className="cc-eyebrow">A Little World of Creativity</span>
+          <span className="cc-eyebrow">
+            A Little World of Creativity
+          </span>
+
           <h1 className="cc-hero-title">
             Made with <br />
             <em>Love &amp; Care</em>
           </h1>
+
           <p className="cc-hero-desc">
             Thoughtfully handcrafted flowers, earrings, resin art, and keepsakes—made
             to bring warmth and happiness to your everyday moments.
           </p>
+
           <div className="cc-hero-actions">
             <Link to="/products" className="cc-btn-primary">
               Explore Shop →
             </Link>
+
             <Link to="/contact" className="cc-btn-secondary">
               Custom Orders
             </Link>
@@ -450,16 +605,24 @@ export default function Home() {
             <div className="cc-hero-img-wrap">
               <img src={logo} alt="Handmade Floral Creation" />
             </div>
-            <div className="cc-float-pill">✦ 100% Handcrafted in India</div>
+
+            <div className="cc-float-pill">
+              ✦ 100% Handcrafted in India
+            </div>
           </div>
         </div>
       </section>
 
       {/* BRAND INTRO */}
       <section className="cc-intro">
-        
-        <span className="cc-eyebrow">Hello from craft.corner.08</span>
-        <h2 className="cc-section-title">Little Things Big Happiness</h2>
+        <span className="cc-eyebrow">
+          Hello from craft.corner.08
+        </span>
+
+        <h2 className="cc-section-title">
+          Little Things Big Happiness
+        </h2>
+
         <p>
           Welcome to Craft Corner, a cozy studio where patience and creativity
           turn into keepsakes you can hold. From everlasting handmade blooms to
@@ -471,17 +634,33 @@ export default function Home() {
       {/* SHOP BY CATEGORY */}
       <section className="cc-categories">
         <div className="cc-cat-header">
-          <span className="cc-eyebrow">Curated Collections</span>
-          <h2 className="cc-section-title">Shop by Category</h2>
+          <span className="cc-eyebrow">
+            Curated Collections
+          </span>
+
+          <h2 className="cc-section-title">
+            Shop by Category
+          </h2>
         </div>
 
         <div className="cc-cat-grid">
           {CATEGORIES.map((cat) => (
-            <Link key={cat.title} to={cat.path} className="cc-cat-card">
-              <div className="cc-cat-icon">{cat.icon}</div>
+            <Link
+              key={cat.title}
+              to={cat.path}
+              className="cc-cat-card"
+            >
+              <div className="cc-cat-icon">
+                {cat.icon}
+              </div>
+
               <h3>{cat.title}</h3>
+
               <p>{cat.subtitle}</p>
-              <span className="cc-cat-link">Browse →</span>
+
+              <span className="cc-cat-link">
+                Browse →
+              </span>
             </Link>
           ))}
         </div>
@@ -492,31 +671,44 @@ export default function Home() {
         <div className="cc-highlight-item">
           <span className="cc-highlight-icon">♡</span>
           <h3>Made with Love</h3>
-          <p>Carefully crafted by hand—never mass-produced.</p>
+          <p>
+            Carefully crafted by hand—never mass-produced.
+          </p>
         </div>
 
         <div className="cc-highlight-item">
           <span className="cc-highlight-icon">✿</span>
           <h3>Unique &amp; Personal</h3>
-          <p>Custom colors and designs tailored just for you.</p>
+          <p>
+            Custom colors and designs tailored just for you.
+          </p>
         </div>
 
         <div className="cc-highlight-item">
           <span className="cc-highlight-icon">✧</span>
           <h3>Ready to Gift</h3>
-          <p>Thoughtful surprises packaged with care for loved ones.</p>
+          <p>
+            Thoughtful surprises packaged with care for loved ones.
+          </p>
         </div>
       </section>
 
       {/* CLOSING CTA */}
       <section className="cc-cta-section">
         <div className="cc-cta-box">
-          <span className="cc-eyebrow">Something Special Awaits</span>
-          <h2 className="cc-section-title">Find Your Little Something ♡</h2>
+          <span className="cc-eyebrow">
+            Something Special Awaits
+          </span>
+
+          <h2 className="cc-section-title">
+            Find Your Little Something ♡
+          </h2>
+
           <p>
             Browse our latest handmade pieces or message us to create a custom
             gift for someone you love.
           </p>
+
           <Link to="/products" className="cc-btn-primary">
             Shop All Creations →
           </Link>
